@@ -1,35 +1,64 @@
 # TokenBachao
 
-A local, open-source prompt optimizer for Claude Code and Codex. Compare what changes before you send it.
+If you’ve ever pasted a long API response into Claude Code or Codex just to ask about one field, you know how quickly the tokens add up. I built TokenBachao so you can see what’s taking up space and decide what to send.
 
-| Offline example | Before | After |
+In the built-in sample, the question stays the same. Removing extra spaces and line breaks from the JSON takes the prompt from **274 tokens to 155**. You can compare both versions side by side, offline.
+
+Built by Er Mahmodul · [AI Spotlight website](https://getaispotlight.com/) · [AI Spotlight newsletter](https://getaispotlight.substack.com/) · [X](https://x.com/ermahmodul)
+
+## Try it with your own prompt
+
+1. Open [GitHub Actions](https://github.com/Mahmodulhb786/TokenBachao/actions/workflows/test.yml) and choose a successful push. Download **TokenBachao-Windows** under **Artifacts** and unzip it. You’ll need to sign in to GitHub for the download.
+2. Open `TokenBachao.html` in Chrome or Edge. The browser app also works on macOS and Linux. The sample runs as soon as you open it.
+3. Click **Clear**, paste your prompt, choose **Smart prompt** and click **Optimize**.
+4. Compare the two panels. **Copy result** copies the shorter version. **Save prompt** saves the original for the command-line tools.
+
+The browser app runs on your device. It doesn’t need an API key or an internet connection.
+
+## What changes?
+
+**Safe** is the default. It removes whitespace outside JSON strings and leaves your prose and source code alone. For a mixed prompt, put the data in a fenced `json` block or end the prompt with `JSON:` on its own line followed by the data.
+
+**Balanced** and **Aggressive** can fold repeated log messages and replace identical context blocks with a reference to the first copy. Read the result before using it, especially when the order or frequency of events matters.
+
+| Example | Original tokens | After optimization |
 | --- | ---: | ---: |
-| Prompt with structured JSON | 274 | 155 |
-| Repeated context, opt-in | 146 | 91 |
-| Formatting-sensitive request | 278 | 278 |
+| Question with formatted JSON | 274 | 155 |
+| Repeated context with Balanced selected | 146 | 91 |
+| Request to copy text verbatim | 278 | 278 |
 
-These are o200k_base input estimates from the included examples. See [evaluation results](docs/BENCHMARKS.md) for limitations.
+These examples use the `o200k_base` tokenizer. Your AI service may count tokens differently. [See the test results and limitations](docs/BENCHMARKS.md).
 
-**From a source checkout** use Node.js 22 or newer and run `npm ci` followed by `npm test` to generate the browser app and CLI. For a prebuilt copy, download the TokenBachao-Windows artifact from a successful GitHub Actions push run. The standalone HTML also runs on macOS and Linux.
+<details>
+<summary>Which inputs does TokenBachao recognize?</summary>
 
-## Start here
+- **Smart prompt** also accepts standalone JSON. It skips some requests that mention formatting or repetition. If every byte matters, keep the original.
+- **JSON data** compacts valid JSON even when you care about its layout.
+- **Logs** keeps the original in Safe mode. Balanced folds four or more identical consecutive status messages. Aggressive starts at two.
+- In Smart prompt, use fenced `log` or `logs` blocks for logs. For repeated material, use `context` or `reference` blocks of at least 160 UTF-16 units. References count all fenced blocks in order.
+- **Text / code** only counts tokens. The browser accepts up to 200,000 UTF-16 units and normalizes line endings.
 
-Extract the whole ZIP first. Open TokenBachao.html with Chrome or Edge. No setup or network is required to optimize locally. The first example runs automatically. Clear it, paste your prompt, choose Smart prompt and click Optimize. Compare the panels before using Copy result. Save prompt exports the original text for the Safe launcher.
+</details>
 
-### Windows launch
+## Use Claude Code or Codex on Windows
 
-Double-click Start.cmd and choose 1 for the offline app or 4 to find the installed clients. Options 2 and 3 require Node.js 22+ on PATH and the official signed-in Claude Code or Codex CLI respectively. Choose a UTF-8 prompt file. For Codex select an existing trusted Git repository too. Review the escaped preview and type YES only if ready to send the displayed prompt to that service. Quota or billing can apply. The terminal displays the answer. The launcher does not install software, store credentials, or modify accounts.
+Double-click `Start.cmd`. Choose **1** to open the offline app or **4** to check which tools are installed.
 
-### What shrinks?
+Choose **2** for Claude Code or **3** for Codex. You’ll need Node.js 22 or newer and the corresponding CLI installed and signed in. Select a UTF-8 prompt file. For Codex, also select a trusted Git repository.
 
-- Smart prompt automatically compacts JSON inside triple-backtick json fences, standalone JSON or a final JSON payload after a label such as JSON: on its own line. It leaves free prose and code alone. Prompts with recognizable formatting or repetition requirements are skipped. This is a heuristic. Never use on signed or byte-sensitive data.
-- In the browser or local CLI, Balanced and Aggressive can additionally fold identical adjacent status messages in log fences and reference repeated identical context or reference fences of at least 160 UTF-16 units. The first occurrence remains. Block references count every fence. Review these lossy modes manually.
-- JSON data explicitly requests compaction regardless of formatting intent. Logs use run lengths of four in Balanced and two in Aggressive. Safe leaves standalone logs intact. Text / code counts only.
-- Token counts are o200k_base estimates of selected content. Model counts and full-session consumption may differ. The browser handles 200,000 UTF-16 units and normalizes line endings.
+Review the preview and type `YES` to send the prompt through your account. The answer appears in the terminal. Normal usage limits and charges apply. Only prompts sent through this launcher or the CLI go through TokenBachao.
 
-### Command line
+## Build from source
 
-Run these from the extracted directory. Replace prompt.txt with your file. For Codex run from a trusted Git checkout and use the full path to the bundled script. Use --dry-run to preview without sending. Omitting --dry-run on a client command sends the prompt to your configured provider. Only Safe is allowed for automatic forwarding.
+With Node.js 22 or newer, run these commands in the project folder to build the app and run the tests.
+
+```sh
+npm ci
+npm run lint
+npm test
+```
+
+Open `TokenBachao.html` or try the commands below. Replace `prompt.txt` with your file.
 
 ```sh
 node dist/tokenbachao.cjs doctor
@@ -40,8 +69,18 @@ node dist/tokenbachao.cjs codex prompt.txt --dry-run
 node dist/tokenbachao.cjs benchmark
 ```
 
-Omit the input file for UTF-8 stdin. Use --model ID to choose an available CLI model. Use --confirm with a file to preview and confirm. Use --disable prompt to forward unchanged. Local optimization accepts --disable json, --disable repeat and --disable dedup. Never redirect onto the source file. Use --record on local optimize or diff to save counts and stats to review totals.
+Both client examples use `--dry-run` so you can preview the prompt without sending it. Remove that flag to send it, or use `--confirm` with a file to review it first. Automatic forwarding uses Safe mode. Run Codex from a trusted Git checkout, using the full path to the script if needed.
 
-### Development
+- Leave out the filename to read UTF-8 input from stdin.
+- Use `--model ID` to choose a model or `--disable prompt` to send the original.
+- For local optimization, turn off individual rules with `--disable json`, `--disable repeat` or `--disable dedup`.
+- Add `--record` to `optimize` or `diff` to save local counts. Run `node dist/tokenbachao.cjs stats` to see the totals.
 
-The ready-to-run bundle needs no npm install. To rebuild use npm ci, npm run lint and npm test. Source entry points are in src. Tests, synthetic results and integration limits are in eval and docs. MIT for original code. Third-party notice included.
+Write output to a separate file so you keep your original.
+
+## Feedback
+
+Found a prompt that gets worse after compression? [Open an issue](https://github.com/Mahmodulhb786/TokenBachao/issues) with a small example and what changed. Please remove any private data first.
+
+
+[MIT license](LICENSE) · [Third-party license](THIRD_PARTY_LICENSE.txt)

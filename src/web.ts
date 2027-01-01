@@ -18,7 +18,7 @@ function reset() {
   output.value = "";
   copy.disabled = true;
   copy.textContent = "Copy result";
-  for (const key of keys) el(key).textContent = "—";
+  for (const key of keys) el(key).textContent = "…";
   mode.disabled = !["log", "prompt"].includes(format.value);
   status(
     format.value === "prompt"
