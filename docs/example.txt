@@ -1,0 +1,12 @@
+Which test failed? Reply with its name only.
+JSON:
+[
+    {
+        "name": "login",
+        "passed": true
+    },
+    {
+        "name": "checkout",
+        "passed": false
+    }
+]

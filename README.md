@@ -6,6 +6,10 @@ In the built-in sample, the question stays the same. Removing extra spaces and l
 
 Built by Er Mahmodul · [AI Spotlight website](https://getaispotlight.com/) · [AI Spotlight newsletter](https://getaispotlight.substack.com/) · [X](https://x.com/ermahmodul)
 
+**[Follow the step-by-step guide with screenshots](docs/USER_GUIDE.md)** · [Try the example](docs/example.txt) · [Troubleshooting](docs/USER_GUIDE.md#8-troubleshooting)
+
+[![TokenBachao running offline with the sample prompt reduced from 274 to 155 tokens](docs/images/first-run.png)](docs/USER_GUIDE.md)
+
 ## Try it with your own prompt
 
 1. Open [GitHub Actions](https://github.com/Mahmodulhb786/TokenBachao/actions/workflows/test.yml) and choose a successful push. Download **TokenBachao-Windows** under **Artifacts** and unzip it. You’ll need to sign in to GitHub for the download.
