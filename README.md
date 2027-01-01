@@ -1,5 +1,7 @@
 # TokenBachao
 
+![TokenBachao: Stop wasting AI tokens. Free, open source and runs locally.](https://github.com/user-attachments/assets/8366d19c-5560-463b-b527-a6a46eaf21f9)
+
 If you’ve ever pasted a long API response into Claude Code or Codex just to ask about one field, you know how quickly the tokens add up. I built TokenBachao so you can see what’s taking up space and decide what to send.
 
 In the built-in sample, the question stays the same. Removing extra spaces and line breaks from the JSON takes the prompt from **274 tokens to 155**. You can compare both versions side by side, offline.
