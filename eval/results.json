@@ -1,0 +1,202 @@
+[
+  {
+    "key": "name",
+    "value": "Orchid",
+    "original": "Orchid",
+    "compressed": "Orchid",
+    "baselinePass": true,
+    "optimizedPass": true,
+    "before": 127,
+    "after": 86
+  },
+  {
+    "key": "owner",
+    "value": "Mira",
+    "original": "Mira",
+    "compressed": "Mira",
+    "baselinePass": true,
+    "optimizedPass": true,
+    "before": 127,
+    "after": 86
+  },
+  {
+    "key": "region",
+    "value": "Delhi",
+    "original": "Delhi",
+    "compressed": "Delhi",
+    "baselinePass": true,
+    "optimizedPass": true,
+    "before": 127,
+    "after": 86
+  },
+  {
+    "key": "port",
+    "value": 8127,
+    "original": "8127",
+    "compressed": "8127",
+    "baselinePass": true,
+    "optimizedPass": true,
+    "before": 127,
+    "after": 86
+  },
+  {
+    "key": "backup",
+    "value": "Pune",
+    "original": "Pune",
+    "compressed": "Pune",
+    "baselinePass": true,
+    "optimizedPass": true,
+    "before": 128,
+    "after": 87
+  },
+  {
+    "key": "version",
+    "value": "3.14",
+    "original": "3.14",
+    "compressed": "3.14",
+    "baselinePass": true,
+    "optimizedPass": true,
+    "before": 127,
+    "after": 86
+  },
+  {
+    "key": "status",
+    "value": "pending",
+    "original": "pending",
+    "compressed": "pending",
+    "baselinePass": true,
+    "optimizedPass": true,
+    "before": 127,
+    "after": 86
+  },
+  {
+    "key": "color",
+    "value": "green",
+    "original": "green",
+    "compressed": "green",
+    "baselinePass": true,
+    "optimizedPass": true,
+    "before": 127,
+    "after": 86
+  },
+  {
+    "key": "language",
+    "value": "Hindi",
+    "original": "Hindi",
+    "compressed": "Hindi",
+    "baselinePass": true,
+    "optimizedPass": true,
+    "before": 127,
+    "after": 86
+  },
+  {
+    "key": "priority",
+    "value": 8,
+    "original": "8",
+    "compressed": "8",
+    "baselinePass": true,
+    "optimizedPass": true,
+    "before": 127,
+    "after": 86
+  },
+  {
+    "key": "deadline",
+    "value": "Friday",
+    "original": "Friday",
+    "compressed": "Friday",
+    "baselinePass": true,
+    "optimizedPass": true,
+    "before": 128,
+    "after": 87
+  },
+  {
+    "key": "branch",
+    "value": "staging",
+    "original": "staging",
+    "compressed": "staging",
+    "baselinePass": true,
+    "optimizedPass": true,
+    "before": 127,
+    "after": 86
+  },
+  {
+    "key": "negative",
+    "value": "blue",
+    "original": "red",
+    "compressed": "blue",
+    "baselinePass": false,
+    "optimizedPass": true,
+    "before": 61,
+    "after": 41
+  },
+  {
+    "key": "path",
+    "value": "/src/main.ts",
+    "original": "```json\n1\n```",
+    "compressed": "\"/src/main.ts\"",
+    "baselinePass": false,
+    "optimizedPass": false,
+    "before": 76,
+    "after": 54
+  },
+  {
+    "key": "zero",
+    "value": "0",
+    "original": "22",
+    "compressed": "22",
+    "baselinePass": false,
+    "optimizedPass": false,
+    "before": 57,
+    "after": 40
+  },
+  {
+    "key": "comparison",
+    "value": "Mira",
+    "original": "Ali",
+    "compressed": "Ali",
+    "baselinePass": false,
+    "optimizedPass": false,
+    "before": 41,
+    "after": 34
+  },
+  {
+    "key": "code",
+    "value": "007",
+    "original": "7",
+    "compressed": "007",
+    "baselinePass": false,
+    "optimizedPass": true,
+    "before": 46,
+    "after": 39
+  },
+  {
+    "key": "city",
+    "value": "東京",
+    "original": "東京",
+    "compressed": "東京",
+    "baselinePass": true,
+    "optimizedPass": true,
+    "before": 42,
+    "after": 35
+  },
+  {
+    "key": "bool",
+    "value": "false",
+    "original": "false",
+    "compressed": "false",
+    "baselinePass": true,
+    "optimizedPass": true,
+    "before": 41,
+    "after": 36
+  },
+  {
+    "key": "array",
+    "value": "lime",
+    "original": "plum",
+    "compressed": "lime",
+    "baselinePass": false,
+    "optimizedPass": true,
+    "before": 49,
+    "after": 37
+  }
+]

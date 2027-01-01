@@ -1,0 +1,9 @@
+# Client adapters
+
+TokenBachao prepares a single user prompt in memory and spawns the selected executable directly with the prompt on stdin. Claude Code uses -p --no-session-persistence --tools "" to request text output without built-in tools. Codex uses exec --ephemeral --sandbox read-only - in your current trusted project. These are answer-oriented launches. Neither wrapper silently grants edit permissions. Client configuration, trust, sign-in and account limits still apply. Use trusted client installations, PATH entries, project directories and client configurations. A provider can receive additional context from the selected CLI. CLI integrations require a network for hosted models.
+
+No background interceptor, interactive chat changes, private API access or browser injection. Existing chat histories, tool outputs and follow-up turns are outside scope. Supported program entry points are documented in the [Claude Code reference](https://code.claude.com/docs/en/cli-reference) and [Codex guide](https://developers.openai.com/codex/noninteractive).
+
+On Linux, eval/clients.mjs uses isolated temporary CLI settings with synthetic data and a loopback fixture. It checks the optimized prompt in the outgoing request, absence of the full original, successful exit and reply. Tested with Claude Code 2.1.358 and Codex CLI 0.114.0. The environment's 0.172.0-alpha.2 build failed to create its nested Linux sandbox before making a request. No hosted tests. The smoke script is intended for the pinned test clients in an isolated environment without account credentials. Windows launcher and native macOS behavior remain unverified.
+
+Hosted trials on this Linux workspace did not return model answers. The Codex sandbox could not start on current builds, an older CLI was incompatible with the hosted model catalog, and Claude Code was signed out.

@@ -1,0 +1,40 @@
+name: Test and build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm test
+      - run: node dist/tokenbachao.cjs doctor
+      - run: node dist/tokenbachao.cjs benchmark
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $result = cmd /c "Start.cmd --self-test"
+          if ($LASTEXITCODE -ne 0 -or ($result -join ' ') -notmatch 'o200k_base OK') { throw 'Launcher self-test failed' }
+      - if: runner.os == 'Windows' && github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: TokenBachao-Windows
+          path: |
+            TokenBachao.html
+            dist/tokenbachao.cjs
+            Start.cmd
+            README.md
+            LICENSE
+            THIRD_PARTY_LICENSE.txt

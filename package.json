@@ -1,0 +1,32 @@
+{
+  "name": "tokenbachao",
+  "version": "0.2.0",
+  "description": "Local token counter and context optimizer",
+  "scripts": {
+    "build": "tsc && node build.mjs",
+    "test": "npm run build && vitest run",
+    "lint": "prettier --check src tests build.mjs index.html",
+    "benchmark": "node dist/cli.js benchmark"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "gpt-tokenizer": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  },
+  "private": true,
+  "bin": {
+    "tokenbachao": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
